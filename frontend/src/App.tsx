@@ -62,48 +62,86 @@ export default function App() {
   }
 
   const canSubmit = !!selected && !!question.trim() && question.length <= 4000 && !busy && !discovering
+  const selectedDataset = datasets.find(item => item.id === selected)
 
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">Skip to workspace</a>
-      <Header health={health} refreshing={discovering || busy} onRefresh={() => void discover()} />
-      <main id="main" className="page-main" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-heading">
-          <div>
-            <div className="eyebrow"><span className="status-dot" aria-hidden="true" /> A DATA ANALYST, ON DEMAND</div>
-            <h1 id="hero-heading">Ask your data.<br /><span>Get a clear answer.</span></h1>
-            <p className="hero-description">Ask questions about structured data in plain English. The agent discovers the schema, writes safe read-only SQL, and explains what it finds.</p>
-            <div className="technology-list" aria-label="Built with">
-              {['Gemini', 'LangChain', 'FastAPI', 'PostgreSQL'].map(name => <span key={name}>{name}</span>)}
-              <span className="read-only-badge">Read-only SQL</span>
-            </div>
-          </div>
-          <aside className="workflow-card" aria-label="How the agent works">
-            <span className="workflow-caption">FROM QUESTION TO CLARITY</span>
-            <ol>
-              <li><span className="step-index">01</span><div><strong>Discover the schema</strong><span>Understand tables and relationships</span></div></li>
-              <li><span className="step-index">02</span><div><strong>Query the data</strong><span>Generate and execute read-only SQL</span></div></li>
-              <li><span className="step-index">03</span><div><strong>Explain the result</strong><span>An answer grounded in real records</span></div></li>
-            </ol>
-          </aside>
-        </section>
-
-        <div className="workspace-heading"><h2>Explore a dataset</h2><span>Two synthetic datasets. One curious mind.</span></div>
-        <div className="workspace-grid">
-          <section className="query-panel" aria-label="Query workspace">
-            {discovering && !datasets.length ? <p className="discovery-status" role="status">Loading demo datasets…</p> : null}
-            {discoveryError && <div className="discovery-error" role="alert"><p>{discoveryError}</p>
-              <button className="secondary-button" type="button" disabled={discovering} onClick={() => void discover()}>Retry connection</button></div>}
-            {!!datasets.length && <DatasetSelector datasets={datasets} selected={selected} disabled={busy || discovering} onSelect={setSelected} />}
-            <QuestionForm question={question} busy={busy} canSubmit={canSubmit} onChange={setQuestion}
-              onSubmit={() => void submit({ question: question.trim(), database: selected })} />
-            <ExampleQuestions questions={exampleQuestions[selected] || []} disabled={busy || discovering} onChoose={setQuestion} />
-          </section>
-          <AnswerCard result={result} busy={busy} slow={slow} error={error}
-            onRetry={() => { if (lastRequest) void submit(lastRequest) }} />
+      <aside className="sidebar">
+        <a href="#overview" className="sidebar-brand" aria-label="DataPilot AI home">
+          <span className="brand-mark"><span /><span /><span /></span>
+          <span className="brand-name">DataPilot<span>AI</span><small>INTELLIGENCE WORKSPACE</small></span>
+        </a>
+        <div className="sidebar-section-label">WORKSPACE</div>
+        <nav className="side-nav" aria-label="Main navigation">
+          <a className="side-link active" href="#overview"><span className="nav-icon">◫</span> Overview</a>
+          <a className="side-link" href="#ask-data"><span className="nav-icon">⌕</span> AI Analyst</a>
+          <a className="side-link" href="#datasets"><span className="nav-icon">▤</span> Datasets</a>
+          <a className="side-link" href="#how-it-works"><span className="nav-icon">⌘</span> How it works</a>
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="secure-note"><span className="secure-icon">✓</span><div><strong>Read-only by design</strong><small>Queries cannot modify your data.</small></div></div>
+          <div className="sidebar-version">DATAPILOT AI <span>LOCAL WORKSPACE</span></div>
         </div>
-        <footer className="page-footer"><span>Built to turn questions into understanding.</span><span>A developer portfolio demo · No personal data</span></footer>
-      </main>
+      </aside>
+
+      <div className="main-column">
+        <Header health={health} refreshing={discovering || busy} onRefresh={() => void discover()} />
+        <main id="main" className="page-main">
+          <section id="overview" className="welcome-row">
+            <div>
+              <div className="eyebrow"><span className="eyebrow-dot" /> YOUR DATA, IN CONVERSATION</div>
+              <h1>Ask your data.<br /><span>Get a clear answer.</span></h1>
+              <p className="welcome-copy">Ask business questions in plain English. Your AI analyst explores the schema, runs guarded read-only SQL and turns results into clear answers.</p>
+            </div>
+            <div className="welcome-chip"><span className="chip-spark">✳</span><div><strong>AI-powered analysis</strong><small>Natural language to insights</small></div></div>
+          </section>
+
+          <section className="metric-strip" aria-label="Workspace status">
+            <div className="metric-card"><span className="metric-icon purple">▤</span><div><small>AVAILABLE DATASETS</small><strong>{discovering ? '…' : datasets.length}</strong><span>Connected profiles</span></div></div>
+            <div className="metric-card"><span className="metric-icon green">⌁</span><div><small>API STATUS</small><strong className={`status-value ${health}`}>{health === 'online' ? 'Online' : health === 'checking' ? 'Checking' : 'Offline'}</strong><span>Backend connection</span></div></div>
+            <div className="metric-card"><span className="metric-icon amber">◈</span><div><small>QUERY MODE</small><strong>Read-only</strong><span>Protected SQL execution</span></div></div>
+          </section>
+
+          <div className="section-heading" id="datasets">
+            <div><span className="section-kicker">01 / DATA SOURCE</span><h2>Choose your dataset</h2></div>
+            <span className="section-hint">Select a data environment to explore</span>
+          </div>
+
+          <section className="workspace-grid" id="ask-data">
+            <div className="left-stack">
+              <section className="surface-card dataset-card" aria-label="Dataset selection">
+                <div className="card-heading"><div><span className="section-kicker">CONNECTED SOURCES</span><h3>Explore your data</h3></div><span className="live-label"><i /> LIVE</span></div>
+                {discovering && !datasets.length ? <p className="discovery-status">Loading available datasets…</p> : null}
+                {discoveryError && <div className="discovery-error" role="alert"><p>{discoveryError}</p><button className="secondary-button" type="button" disabled={discovering} onClick={() => void discover()}>Retry connection</button></div>}
+                {!!datasets.length && <DatasetSelector datasets={datasets} selected={selected} disabled={busy || discovering} onSelect={setSelected} />}
+                {selectedDataset && <div className="selected-source"><span className="source-check">✓</span><span>Selected source</span><strong>{selectedDataset.name}</strong></div>}
+              </section>
+
+              <section className="surface-card ask-card">
+                <div className="card-heading"><div><span className="section-kicker">02 / ASK YOUR DATA</span><h3>What would you like to know?</h3></div><span className="ai-pill">✳ AI ANALYST</span></div>
+                <QuestionForm question={question} busy={busy} canSubmit={canSubmit} onChange={setQuestion}
+                  onSubmit={() => void submit({ question: question.trim(), database: selected })} />
+                <ExampleQuestions questions={exampleQuestions[selected] || []} disabled={busy || discovering} onChoose={setQuestion} />
+              </section>
+            </div>
+
+            <div className="right-stack">
+              <AnswerCard result={result} busy={busy} slow={slow} error={error}
+                onRetry={() => { if (lastRequest) void submit(lastRequest) }} />
+              <section className="surface-card process-card" id="how-it-works">
+                <div className="card-heading"><div><span className="section-kicker">UNDER THE HOOD</span><h3>From question to clarity</h3></div></div>
+                <div className="process-steps">
+                  <div><span>01</span><p><strong>Understand</strong><small>Discover tables, columns and relationships.</small></p></div>
+                  <div><span>02</span><p><strong>Analyze</strong><small>Generate and execute constrained SQL.</small></p></div>
+                  <div><span>03</span><p><strong>Explain</strong><small>Return an answer grounded in query results.</small></p></div>
+                </div>
+              </section>
+            </div>
+          </section>
+          <footer className="page-footer"><span>DataPilot AI · Ask better questions of your data.</span><span>Local development workspace · Synthetic datasets</span></footer>
+        </main>
+      </div>
     </div>
   )
 }

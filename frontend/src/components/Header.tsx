@@ -4,7 +4,7 @@ function preferredTheme(): boolean {
   try {
     const saved = localStorage.getItem('analyst-theme')
     if (saved === 'dark' || saved === 'light') return saved === 'dark'
-  } catch { /* System preference works when local storage is unavailable. */ }
+  } catch { /* Fall back to the system preference. */ }
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
@@ -25,24 +25,20 @@ export function Header({ health, refreshing, onRefresh }: Props) {
   }
 
   return (
-    <header className="site-header">
-      <a href="#main" className="brand" aria-label="Agentic Data Analyst home">
-        <span className="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 18v-6m7 6V5m7 13v-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
-        </span>
-        <span>Agentic Data Analyst<span className="brand-caption">A question. A query. A clearer picture.</span></span>
-      </a>
+    <header className="topbar">
+      <div className="breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
       <div className="header-actions">
         <button type="button" className={`api-status ${health}`} onClick={onRefresh} disabled={refreshing}
           aria-label="Refresh backend status and datasets" title="Check API status and reload datasets">
           <span className="status-dot" aria-hidden="true" />
-          {health === 'online' ? 'Demo API online' : health === 'checking' ? 'Checking demo API' : 'Demo API unavailable'}
-          <span aria-hidden="true">↻</span>
+          {health === 'online' ? 'Demo API online' : health === 'checking' ? 'Checking API' : 'Demo API unavailable'}
+          <span className="refresh-symbol" aria-hidden="true">↻</span>
         </button>
         <button type="button" className="theme-button" onClick={toggleTheme}
           aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`} title={`Switch to ${dark ? 'light' : 'dark'} mode`}>
-          {dark ? '☀' : '☾'}
+          {dark ? '☼' : '☾'}
         </button>
+        <div className="avatar" title="Local workspace">DP</div>
       </div>
     </header>
   )

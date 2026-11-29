@@ -44,7 +44,7 @@ describe('public analyst workspace', () => {
   it('renders the main page and discovers dataset metadata from the API', async () => {
     await openPage()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ask your data.')
-    expect(screen.getByRole('link', { name: 'Agentic Data Analyst home' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'DataPilot AI home' })).toBeVisible()
     expect(screen.getByText('A subscription dataset supplied by the server')).toBeVisible()
     expect(screen.getByRole('button', { name: 'Refresh backend status and datasets' })).toHaveTextContent('Demo API online')
     expect(fetchMock).toHaveBeenCalledTimes(2)
