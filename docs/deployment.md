@@ -1,65 +1,23 @@
-# Deployment
+# Setup and hosting
 
-DataPilot AI is split into a frontend and a backend.
+DataPilot AI currently runs its complete AI and database workflow locally. The Vercel site is a frontend preview; it cannot query PostgreSQL running on your computer.
 
-## Live services
+## Local setup
 
-| Service | URL |
-|---|---|
-| Frontend (Vercel) | https://datapilot-ai-delta.vercel.app |
-| Backend (Render) | https://datapilot-ai-gdcm.onrender.com |
-| Health | https://datapilot-ai-gdcm.onrender.com/health |
-| Readiness | https://datapilot-ai-gdcm.onrender.com/ready |
-| Datasets | https://datapilot-ai-gdcm.onrender.com/databases |
+### 1. Backend
 
-## Render backend
-
-The Render service uses the repository root.
-
-- Runtime: Python
-- Build: `pip install -r requirements.txt`
-- Start: `uvicorn app.api:app --host 0.0.0.0 --port $PORT`
-- Health check: `/health`
-
-Set these variables privately in Render:
-
-- `GOOGLE_API_KEY`
-- `DATABASE_SALES_URL`
-- `DATABASE_SAAS_URL`
-- `ALLOWED_ORIGINS=https://datapilot-ai-delta.vercel.app`
-- `TRACE_ENABLED=false`
-
-The database URLs must use the restricted, read-only application role. Never put secrets in GitHub or Vercel.
-
-After changing backend environment variables, save the changes and deploy/restart the Render service.
-
-## Vercel frontend
-
-- Repository: `Khushii1602/datapilot-ai`
-- Root directory: `frontend`
-- Framework: Vite
-- Install: `npm ci`
-- Build: `npm run build`
-- Output: `dist`
-
-Set this public frontend variable in Vercel:
-
-```text
-VITE_API_BASE_URL=https://datapilot-ai-gdcm.onrender.com
-```
-
-Redeploy Vercel after changing this variable because Vite embeds it during the build.
-
-## Local development
-
-Backend:
+From the repository root:
 
 ```powershell
 python -m pip install -r requirements.txt
 uvicorn app.api:app --reload
 ```
 
-Frontend, in a second terminal:
+The API runs at http://127.0.0.1:8000.
+
+### 2. Frontend
+
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -67,10 +25,37 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. Configure local secrets and database settings in an ignored `.env` file.
+Open http://localhost:5173.
 
-## Quick checks
+### 3. Local environment
 
-Open the health, readiness, and datasets links above. Then load the Vercel site, confirm both datasets appear, and submit one test question for each dataset.
+Create a private `.env` file from `.env.example` and configure:
 
-**Note:** `/ready` checks configuration, not live database connectivity or Gemini quota. Render free services may take time to wake after inactivity.
+- `GOOGLE_API_KEY` — Gemini API key
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` — local PostgreSQL settings
+- `ALLOWED_ORIGINS=http://localhost:5173`
+- `TRACE_ENABLED=true` (optional)
+
+Keep the Sales and SaaS PostgreSQL databases running locally. Never commit secrets.
+
+## Hosted frontend preview
+
+The frontend preview is available at:
+
+https://datapilot-ai-delta.vercel.app
+
+It demonstrates the interface only. It is not connected to the local API or local PostgreSQL databases, so live AI queries are not available to visitors.
+
+## Backend hosting status
+
+A Render service was created for experimentation, but the local PostgreSQL databases are not hosted there. The Render service is not the working public API for this project. No hosted database migration is currently configured.
+
+## Quick local checks
+
+Open these URLs while the backend is running:
+
+- http://127.0.0.1:8000/health
+- http://127.0.0.1:8000/ready
+- http://127.0.0.1:8000/databases
+
+Then use the local frontend at http://localhost:5173 and test one Sales and one SaaS question.
