@@ -1,22 +1,18 @@
 # Release checklist
 
-Use this short checklist after changing the application or deployment.
-
 - [ ] GitHub contains the intended code and no secrets.
 - [ ] Frontend builds successfully with `npm run build`.
-- [ ] Backend starts successfully on Render.
-- [ ] `/health` returns `ok`.
-- [ ] `/ready` returns `ready`.
-- [ ] `/databases` lists Sales and SaaS.
-- [ ] Vercel loads both dataset options.
+- [ ] Local PostgreSQL service is running.
+- [ ] FastAPI starts successfully.
+- [ ] `http://127.0.0.1:8000/health` returns `ok`.
+- [ ] `http://127.0.0.1:8000/ready` returns `ready`.
+- [ ] `http://127.0.0.1:8000/databases` lists Sales and SaaS.
+- [ ] Local frontend loads at `http://localhost:5173`.
 - [ ] A Sales question returns a database-backed answer.
 - [ ] A SaaS question returns a database-backed answer.
-- [ ] CORS allows the exact Vercel production origin.
-- [ ] Error messages do not expose secrets or raw server diagnostics.
 
-## Production URLs
+## Public link
 
-- Frontend: https://datapilot-ai-delta.vercel.app
-- Backend: https://datapilot-ai-gdcm.onrender.com
+- Frontend UI preview: https://datapilot-ai-delta.vercel.app
 
-The hosted demo uses synthetic data and read-only database access. A successful readiness check confirms configuration only; it does not guarantee database connectivity or available model quota.
+The hosted site is a UI preview only. The working AI and database workflow currently runs locally. Do not describe the Vercel preview as a fully hosted analytics service.
