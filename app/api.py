@@ -91,7 +91,7 @@ def databases() -> list[PublicDatabase]:
 def ready():
     """Configuration readiness only; does not call the model or PostgreSQL."""
     try:
-        settings = get_settings(load_environment=False)
+        settings = get_settings()
         if not settings.google_api_key:
             raise ConfigurationError("Required model configuration is missing.")
         for profile in DATABASE_PROFILES:

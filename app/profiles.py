@@ -41,7 +41,7 @@ def resolve_profile(profile: str, settings: Settings | None = None) -> DatabaseT
     """Resolve a local Agent ID; configured URLs take precedence over local names."""
     if profile not in LOCAL_AGENT_PROFILES:
         raise ConfigurationError("Unknown database profile.")
-    settings = settings if settings is not None else get_settings(load_environment=False)
+    settings = settings if settings is not None else get_settings()
     url = {
         "sales": settings.database_sales_url,
         "saas": settings.database_saas_url,
