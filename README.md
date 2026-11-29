@@ -86,10 +86,10 @@ Create a private `.env` from `.env.example`. Add your Gemini key and local Postg
 - [Portfolio screenshots](docs/portfolio.md)
 - [Local MCP guide](docs/mcp.md)
 
-## Attribution
+## Acknowledgements
 
-This project builds on the open-source [Agentic Data Analyst](https://github.com/doquoc188/Agentic-Data-Analyst) project. See the original repository for its license and attribution details.
+DataPilot AI is developed in this repository, including its project-specific frontend, database setup, demo datasets, configuration, and documentation. It also incorporates work from the open-source [Agentic Data Analyst](https://github.com/doquoc188/Agentic-Data-Analyst) project. Please refer to that upstream repository for its license and required notices.
 
 ## License
 
-No LICENSE file is currently included in this repository.
+No separate LICENSE file is included in this repository.
