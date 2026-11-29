@@ -1,14 +1,13 @@
 # DataPilot AI
 
-Ask questions about your data in plain English. DataPilot AI uses Gemini to explore a PostgreSQL database, generate read-only SQL, and explain the results.
+Ask questions about your PostgreSQL data in plain English. DataPilot AI uses Gemini to explore database schemas, generate read-only SQL, and explain query results.
 
-## Live links
+## Project links
 
-- **Frontend:** [datapilot-ai-delta.vercel.app](https://datapilot-ai-delta.vercel.app)
-- **Backend:** [datapilot-ai-gdcm.onrender.com](https://datapilot-ai-gdcm.onrender.com)
-- **API health:** [Check status](https://datapilot-ai-gdcm.onrender.com/health)
-- **API readiness:** [Check configuration](https://datapilot-ai-gdcm.onrender.com/ready)
-- **Datasets API:** [View available datasets](https://datapilot-ai-gdcm.onrender.com/databases)
+- **UI preview:** [datapilot-ai-delta.vercel.app](https://datapilot-ai-delta.vercel.app)
+- **Source code:** [GitHub repository](https://github.com/Khushii1602/datapilot-ai)
+
+> The Vercel link is a frontend preview. The working AI and database workflow currently runs locally because the PostgreSQL databases are on the developer's machine.
 
 ![DataPilot AI dashboard](docs/assets/web-overview.png)
 
@@ -29,7 +28,6 @@ Ask questions about your data in plain English. DataPilot AI uses Gemini to expl
 | Backend | Python, FastAPI |
 | AI | Google Gemini, LangChain tools |
 | Database | PostgreSQL |
-| Hosting | Vercel, Render |
 
 ## How it works
 
@@ -45,14 +43,14 @@ React frontend → FastAPI backend → Gemini + safe tools → PostgreSQL
 
 ## Run locally
 
-**Backend** (from the repository root):
+**1. Backend** — from the repository root:
 
 ```powershell
 python -m pip install -r requirements.txt
 uvicorn app.api:app --reload
 ```
 
-**Frontend** (in a second terminal):
+**2. Frontend** — open a second terminal:
 
 ```powershell
 cd frontend
@@ -62,13 +60,13 @@ npm run dev
 
 Open http://localhost:5173.
 
-Create a private `.env` from `.env.example` and configure the Gemini key, database connection, and allowed frontend origin. Never commit secrets. The frontend only needs `VITE_API_BASE_URL`; do not put API keys or database passwords in frontend variables.
+Create a private `.env` from `.env.example`. Add your Gemini key and local PostgreSQL settings. Set the allowed origin to `http://localhost:5173`. Never commit secrets.
 
 ## Data and safety
 
-- The hosted Sales and SaaS examples use synthetic data.
+- The local Sales and SaaS databases are synthetic demo datasets.
 - Database access is read-only; the app is not designed to modify records.
-- The local Olist evaluation dataset is separate from the hosted demo.
+- The Olist evaluation dataset is local-only.
 - AI-generated SQL and answers can be imperfect. Verify important results.
 
 ## Project structure
@@ -78,13 +76,13 @@ Create a private `.env` from `.env.example` and configure the Gemini key, databa
 - `sql/` — database setup and verification scripts
 - `tests/` — backend tests
 - `eval/` — evaluation cases and reports
-- `docs/` — architecture, demo, and deployment notes
+- `docs/` — architecture, demo, and setup notes
 
-## Useful documentation
+## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Demo walkthrough](docs/demo.md)
-- [Deployment](docs/deployment.md)
+- [Local demo guide](docs/demo.md)
+- [Local setup](docs/deployment.md)
 - [Portfolio screenshots](docs/portfolio.md)
 - [Local MCP guide](docs/mcp.md)
 
