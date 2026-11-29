@@ -1,4 +1,4 @@
-# Agentic Data Analyst
+# DataPilot AI — AI-Powered Data Analytics
 
 <a id="why-this-project-exists"></a>
 
@@ -7,7 +7,7 @@ system where Gemini and a manual LangChain tool-calling loop discover schemas,
 generate SQL, correct errors, and answer from PostgreSQL through guarded tools.
 The core contribution is agent orchestration and safe external-system interaction.
 
-**Live demo:** [Open Agentic Data Analyst](https://agentic-data-analyst-nine.vercel.app)
+**Live demo:** [Open DataPilot AI](https://agentic-data-analyst-nine.vercel.app)
 
 **Backend:** `https://agentic-data-analyst-api.onrender.com` ·
 [Health](https://agentic-data-analyst-api.onrender.com/health) ·
@@ -36,12 +36,11 @@ locally on the real-world Olist e-commerce dataset.
 ## Demo
 
 <p align="center">
-  <a href="docs/assets/web-overview.png"><img src="docs/assets/web-overview.png" width="640" alt="Agentic Data Analyst production web interface with Sales Analytics selected"></a>
-  <br>Production web interface with Sales Analytics selected.
+  <a href="docs/assets/web-overview.png"><img src="docs/assets/web-overview.png" width="640" alt="DataPilot AI dashboard in local development with Sales Analytics selected"></a>
+  <br>Current DataPilot AI dashboard in local development, with Sales Analytics selected.
 </p>
 
-Real production screenshots supplied by the maintainer. Select an image to view
-it at full size; these examples do not replace the official benchmark scores.
+The main dashboard capture shows the current local-development UI. The Sales, SaaS, and MCP captures document their respective workflows. Select an image to view it at full size; screenshots do not replace the official benchmark scores.
 
 <table>
   <tr>
