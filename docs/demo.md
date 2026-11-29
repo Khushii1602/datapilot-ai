@@ -1,71 +1,32 @@
-# Live demo walkthrough
+# Live demo
 
-Open [Agentic Data Analyst](https://agentic-data-analyst-nine.vercel.app).
-The demo uses synthetic data and read-only PostgreSQL access.
+Open [DataPilot AI](https://datapilot-ai-delta.vercel.app).
 
-## Try a question
+The hosted demo contains synthetic Sales and SaaS data and uses read-only database access.
 
-1. Select **Sales Analytics** or **SaaS Analytics**.
-2. Choose an example to fill the form, or enter one of the questions below.
-3. Click **Ask Agent**, or use Ctrl/Cmd+Enter. Enter alone adds a newline.
-4. Read the grounded answer; expand **Run details** to see its run ID. Switch
-   datasets for a new question.
+## Try it
 
-Examples do not auto-submit. Each submission is an independent request and calls
-Gemini through the backend; no conversational memory is retained between questions.
+1. Choose **Sales Analytics** or **SaaS Analytics**.
+2. Enter a question or select a suggested example.
+3. Click **Ask Agent**.
+4. Review the answer and optional run details.
 
-## Sales questions
+## Example questions
 
-- Which city generated the most revenue from completed orders?
-- Which product category has the highest completed-order revenue?
-- Show the top five products by revenue from completed orders.
+**Sales**
+- What is the total revenue from completed orders?
+- Which five products generated the most revenue?
+- Show monthly revenue trends.
 
-## SaaS questions
+**SaaS**
+- How many active subscriptions are there?
+- Which plans have the most subscribers?
+- What is the total invoice revenue?
 
-- How many subscriptions are there?
-- Which plan has the highest current MRR?
-- Which accounts generated the most paid invoice revenue?
-- How many unresolved high-priority support tickets are there?
+Each submitted question is a separate request to the AI service and may use model quota. Verify important business results independently.
 
-These are suggested questions, not guaranteed answers or a fixed tool script.
-No expected values are supplied here.
+## Service status
 
-## What happens behind the UI
-
-FastAPI resolves the selected profile to its Sales or SaaS Neon database.
-Gemini chooses tools to discover tables, inspect relationships and semantic
-comments, and execute guarded read-only SQL. Python returns results as matching
-ToolMessage observations; Gemini uses them to produce a concise answer. The
-manual loop can correct SQL or tool arguments and stops after at most eight
-model responses. It is not a LangGraph agent.
-
-The UI displays answers and safe status information, not hidden reasoning, SQL
-execution traces, raw provider errors, server trace paths, or credentials.
-
-## If the demo takes a moment
-
-The Render Free backend can cold start after inactivity
-([service lifecycle](https://render.com/docs/free)). Wait for it to wake, then
-refresh the connection check or manually retry if needed. Model quota/rate limits
-and provider failures can also interrupt a request. The UI does not automatically
-retry submitted questions.
-
-For process/configuration checks:
-
-- [Backend health](https://agentic-data-analyst-api.onrender.com/health)
-- [Backend readiness](https://agentic-data-analyst-api.onrender.com/ready)
-
-These endpoints do not call Gemini or PostgreSQL. Health proves the process is
-serving requests; readiness checks configuration, not database connectivity or
-model quota. Use the frontend to ask questions rather than the backend root URL.
-
-## Scope of the demonstration
-
-Runtime database access uses the read-only `analyst_agent` role, READ ONLY
-transactions for analytical queries, a five-second statement timeout, and at
-most 100 returned rows. No data writes or arbitrary database connections are
-supported. The official synthetic-data benchmarks are Sales **22/24 (91.67%)**
-and unseen SaaS **14/16 (87.50%)**; they do not guarantee every live answer.
-
-Both production datasets were verified end-to-end by the maintainer. This
-documentation update did not rerun the live demo or benchmark questions.
+- [Backend health](https://datapilot-ai-gdcm.onrender.com/health)
+- [Backend readiness](https://datapilot-ai-gdcm.onrender.com/ready)
+- [Available datasets](https://datapilot-ai-gdcm.onrender.com/databases)
