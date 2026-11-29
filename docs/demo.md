@@ -1,15 +1,25 @@
-# Live demo
+# Demo
 
-Open [DataPilot AI](https://datapilot-ai-delta.vercel.app).
+## Working local application
 
-The hosted demo contains synthetic Sales and SaaS data and uses read-only database access.
+The complete DataPilot AI workflow runs locally because its PostgreSQL databases are hosted on the developer's computer.
 
-## Try it
+1. Start the backend from the repository root:
 
-1. Choose **Sales Analytics** or **SaaS Analytics**.
-2. Enter a question or select a suggested example.
-3. Click **Ask Agent**.
-4. Review the answer and optional run details.
+   ```powershell
+   uvicorn app.api:app --reload
+   ```
+
+2. In a second terminal, start the frontend:
+
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
+
+3. Open http://localhost:5173.
+4. Choose **Sales Analytics** or **SaaS Analytics**.
+5. Enter a question or choose a suggested example, then click **Ask Agent**.
 
 ## Example questions
 
@@ -23,10 +33,10 @@ The hosted demo contains synthetic Sales and SaaS data and uses read-only databa
 - Which plans have the most subscribers?
 - What is the total invoice revenue?
 
-Each submitted question is a separate request to the AI service and may use model quota. Verify important business results independently.
+## Public preview
 
-## Service status
+The Vercel site is a UI preview only:
 
-- [Backend health](https://datapilot-ai-gdcm.onrender.com/health)
-- [Backend readiness](https://datapilot-ai-gdcm.onrender.com/ready)
-- [Available datasets](https://datapilot-ai-gdcm.onrender.com/databases)
+https://datapilot-ai-delta.vercel.app
+
+It cannot access the local API or PostgreSQL databases, so visitors cannot run live queries from the hosted preview.
