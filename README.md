@@ -7,7 +7,7 @@ system where Gemini and a manual LangChain tool-calling loop discover schemas,
 generate SQL, correct errors, and answer from PostgreSQL through guarded tools.
 The core contribution is agent orchestration and safe external-system interaction.
 
-**Live demo:** [Open DataPilot AI](https://agentic-data-analyst-nine.vercel.app)
+**Live demo:** [Open DataPilot AI](https://datapilot-ai-delta.vercel.app)
 
 **Backend:** `https://agentic-data-analyst-api.onrender.com` ·
 [Health](https://agentic-data-analyst-api.onrender.com/health) ·
